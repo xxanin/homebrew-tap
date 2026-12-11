@@ -8,13 +8,14 @@ cask "notify-send" do
   homepage "https://github.com/xxanin/notify-send"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Notify.app"
   binary "#{appdir}/Notify.app/Contents/MacOS/notify-send"
 
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Notify.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args:           ["-dr", "com.apple.quarantine", "{{appdir}}/Notify.app"],
+                          writable_paths: ["{{appdir}}/Notify.app"]
   end
 
   zap trash: "~/Library/Preferences/io.github.xxanin.notify-send.plist"

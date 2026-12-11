@@ -8,12 +8,13 @@ cask "mixer" do
   homepage "https://github.com/xxanin/mixer"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Mixer.app"
 
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Mixer.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args:           ["-dr", "com.apple.quarantine", "{{appdir}}/Mixer.app"],
+                          writable_paths: ["{{appdir}}/Mixer.app"]
   end
 
   uninstall quit: "io.github.xxanin.mixer"
